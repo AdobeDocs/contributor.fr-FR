@@ -2,20 +2,18 @@
 title: Workflow de contributions GitHub pour les modifications majeures
 description: Découvrez comment apporter des contributions à la documentation Adobe sur Experience League.
 exl-id: ad467ad4-abd2-4166-8659-e29c48d268ec
-source-git-commit: 6510db0d89ac9224df8a73ab50776e65068b7e08
+source-git-commit: a1466cb4bcbef51689c659e25d56d5cb0d4843a6
 workflow-type: tm+mt
-source-wordcount: '951'
+source-wordcount: '860'
 ht-degree: 96%
-
 ---
-
 # Workflow de contributions GitHub pour les modifications majeures
 
 <!--
 >[!IMPORTANT]
 >All repositories that publish to docs.adobe.com have adopted the [Adobe Open Source Code of Conduct](../../code-of-conduct.md) or the [.NET Foundation Code of Conduct](https://dotnetfoundation.org/code-of-conduct). For more information, see the [Contributing](../../contributing.md) article.
 >
-> Minor corrections or clarifications to documentation and code examples in public repositories are covered by the [Adobe Documentation Terms of Use](https://www.adobe.com/fr/legal/terms.html). New or significant changes generate a comment in the pull request, asking you to submit an online Contribution License Agreement (CLA) if you are not an employee of Adobe. We need you to complete the online form before we can review or accept your pull request.
+> Minor corrections or clarifications to documentation and code examples in public repositories are covered by the [Adobe Documentation Terms of Use](https://www.adobe.com/legal/terms.html). New or significant changes generate a comment in the pull request, asking you to submit an online Contribution License Agreement (CLA) if you are not an employee of Adobe. We need you to complete the online form before we can review or accept your pull request.
 -->
 
 ## Vue d’ensemble
@@ -28,10 +26,10 @@ Avant de commencer, examinons quelques-uns des termes Git/GitHub utilisés dans 
 
 | Nom | Description |
 |-----------|-------------|
-| double | Normalement utilisé comme nom, en cas de référence à une copie d’un référentiel GitHub principal. En pratique, un double n’est qu’un autre référentiel. Il est toutefois spécial dans le sens où GitHub conserve une connexion bidirectionnelle avec le référentiel principal/parent. Il est parfois utilisé comme verbe, comme dans « Vous devez d’abord dupliquer le référentiel ». |
-| élément distant | Une connexion nommée à un référentiel distant, tel qu’un élément distant « origine » ou « en amont ». Git y fait référence comme des éléments distants, car ils servent à référencer un référentiel hébergé sur un autre ordinateur. Dans ce workflow, un élément distant est toujours un référentiel GitHub. |
-| origine | Nom attribué à la connexion entre votre référentiel local et le référentiel à partir duquel elle a été clonée. Dans ce workflow, l’origine représente la connexion à votre double. Elle est parfois utilisée comme Moniker pour le référentiel d’origine lui-même, comme dans « N’oubliez pas d’envoyer vos modifications vers l’origine ». |
-| amont | À l’instar de l’élément distant d’origine, l’amont est une connexion nommée à un autre référentiel. Dans ce workflow, l’amont représente la connexion entre votre référentiel local et le référentiel principal, à partir duquel votre double a été créé. Il est parfois utilisé comme Moniker pour le référentiel en amont lui-même, comme dans « N’oubliez pas d’extraire vos modifications depuis l’amont ». |
+| double | Normalement utilisé comme nom, lorsqu’il fait référence à une copie d’un référentiel GitHub principal. En pratique, un fork n’est qu’un autre référentiel. Il est toutefois spécial dans le sens où GitHub conserve une connexion bidirectionnelle avec le référentiel principal/parent. Il est parfois utilisé comme verbe, comme dans « Vous devez d’abord dupliquer le référentiel ». |
+| élément distant | Une connexion nommée à un référentiel distant, tel qu’un élément distant « origine » ou « en amont ». Git les appelle des éléments distants, car ils servent à référencer un référentiel hébergé sur un autre ordinateur. Dans ce workflow, un élément distant est toujours un référentiel GitHub. |
+| origine | Nom attribué à la connexion entre votre référentiel local et le référentiel à partir duquel elle a été clonée. Dans ce workflow, origin représente la connexion à votre fork. Elle est parfois utilisée comme Moniker pour le référentiel d’origine lui-même, comme dans « N’oubliez pas d’envoyer vos modifications vers l’origine ». |
+| amont | À l’instar de l’élément distant d’origine, l’amont est une connexion nommée à un autre référentiel. Dans ce workflow, upstream représente la connexion entre votre référentiel local et le référentiel principal, à partir duquel votre copie (fork) a été créée. Il est parfois utilisé comme Moniker pour le référentiel en amont lui-même, comme dans « N’oubliez pas d’extraire vos modifications depuis l’amont ». |
 
 Si vous ne connaissez pas les concepts Git et GitHub tels qu’un référentiel ou une branche, consultez d’abord l’article [Git and GitHub fundamentals](git-fundamentals.md).
 
@@ -43,15 +41,17 @@ Si vous ne connaissez pas les concepts Git et GitHub tels qu’un référentiel 
 
 Dans ce workflow, les modifications s’effectuent en suivant un cycle répétitif. À partir du référentiel local de votre appareil, elles refluent vers votre double GitHub, puis vers le référentiel GitHub principal, pour ensuite revenir au référentiel local lorsque vous intégrez les modifications d’autres contributeurs.
 
-### Utilisation du flux GitHub
+### Utiliser le flux GitHub
 
 L’article [Git and GitHub fundamentals](git-fundamentals.md) rappelle qu’un référentiel Git contient une branche principale, ainsi que d’autres branches de travail en cours qui n’ont pas été intégrées à la branche principale. Chaque fois que vous introduisez un ensemble de modifications logiquement liées, il est recommandé de créer une *branche de travail* pour gérer vos modifications tout au long du workflow. Nous l’appelons ici branche de travail, car il s’agit d’un espace de travail permettant d’itérer/affiner les modifications jusqu’à ce qu’elles puissent être intégrées à la branche principale.
 
 L’isolation des modifications liées à une branche spécifique vous permet de contrôler et d’introduire ces modifications indépendamment, en les ciblant à une heure de publication spécifique du cycle de publication. En réalité, en fonction du type de travail que vous réalisez, vous pouvez facilement obtenir plusieurs branches opérationnelles dans votre référentiel. Il n’est pas rare de travailler simultanément sur plusieurs branches, chacune représentant un projet différent.
 
+<!--
 >[!NOTE]
 >
->Il *n’est pas recommandé* d’apporter vos modifications à la branche principale. Imaginez que vous utilisiez la branche principale pour introduire un ensemble de modifications à une publication de fonctionnalité planifiée. Vous avez terminé les modifications et vous attendez avant de les publier. Ensuite, pendant ce temps, une requête urgente vous demandant de corriger quelque chose vous parvient. Vous apportez donc la modification à un fichier dans la branche principale et vous la publiez. Dans cet exemple, vous publiez par inadvertance le correctif *et* les modifications que vous attendiez de publier à une date spécifique.
+>Making your changes in the main branch *is not a good practice*. Imagine that you use the main branch to introduce a set of changes for a timed feature release. You finish the changes and are waiting to release them. Then in the interim, you have an urgent request to fix something, so you make the change to a file in the main branch and then publish the change. In this example, you inadvertently publish both the fix *and* the changes that you were holding for release on a specific date.
+-->
 
 L’étape suivante consiste à créer une branche opérationnelle dans votre référentiel local afin de tenir compte de vos modifications proposées. Chaque client Git est différent. Vous pouvez donc consulter l’aide relative à votre client préféré. Vous pouvez afficher un aperçu du processus dans le guide GitHub sur [GitHub flow](https://guides.github.com/introduction/flow/).
 
