@@ -263,12 +263,12 @@ Contenu affiché :
 Les vidéos intégrées ne sont pas rendues nativement dans Markdown, mais vous pouvez utiliser cette extension Markdown.
 
 ```markdown
->[!VIDEO](https://video.tv.adobe.com/v/29770/?quality=12)
+>[!VIDEO](https://video.tv.adobe.com/v/3507551/?captions=fre_fr&quality=12)
 ```
 
 Contenu affiché :
 
->[!VIDEO](https://video.tv.adobe.com/v/29770/?quality=12)
+>[!VIDEO](https://video.tv.adobe.com/v/3507551/?captions=fre_fr&quality=12)
 
 ### More Like This
 
