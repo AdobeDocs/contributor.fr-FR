@@ -153,12 +153,12 @@ La syntaxe Markdown d’un lien inséré se compose de la partie `[link text]`, 
 `[link text](file-name.md)`
 
 ```markdown
-[Adobe](https://www.adobe.com)
+[Adobe](https://www.adobe.com/fr)
 ```
 
 Contenu affiché :
 
-[Adobe](https://www.adobe.com)
+[Adobe](https://www.adobe.com/fr)
 
 Pour les liens vers des articles (références croisées) dans le référentiel, utilisez des liens relatifs. Vous pouvez utiliser tous les opérandes de lien relatif, tels que ./ (répertoire actuel), ../ (un répertoire précédent), et ../../ (deux répertoires précédents).
 
